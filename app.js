@@ -116,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryFood = document.getElementById('summaryFood');
     const summaryDrink = document.getElementById('summaryDrink');
     const summaryAlcohol = document.getElementById('summaryAlcohol');
+    const restartBtn = document.getElementById('restartBtn');
 
     // ----------------------------------------------------
     // STATE VARIABLES
@@ -520,4 +521,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         nextActionContainer.appendChild(btn);
     }
+
+    // Handle Restart Button Click
+    restartBtn.addEventListener('click', () => {
+        playBeep();
+        
+        // Reset state variables
+        currentState = 'init_food';
+        isSpinning = false;
+        results.food = null;
+        results.drink = null;
+        results.alcohol = null;
+
+        // Reset UI elements
+        topStatus.classList.remove('visible');
+        topStatus.innerHTML = '';
+        
+        finalSummaryCard.classList.remove('visible');
+        
+        emojiDisplay.textContent = "🍽️";
+        mainText.textContent = "กินไรดี?";
+        subText.textContent = "กดตรงนี้ เดี๋ยวเลือกให้";
+        statusMessage.textContent = "คิดไม่ออก กดเลย";
+        
+        actionBtn.classList.remove('disabled');
+        nextActionContainer.innerHTML = '';
+    });
 });
