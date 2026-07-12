@@ -412,7 +412,79 @@ body {
     transform: translateY(1px);
 }
 
+/* Category Filter Buttons */
+.food-filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
 
+.food-filter-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    margin-bottom: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.filter-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-gray);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.filter-btn .emoji {
+    font-size: 1.25rem;
+    transition: transform 0.2s ease;
+}
+
+.filter-btn .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    color: var(--text-white);
+    border-color: var(--primary-orange);
+    background: rgba(255, 94, 54, 0.08);
+    transform: translateY(-2px);
+}
+
+.filter-btn:hover .emoji {
+    transform: scale(1.15);
+}
+
+.filter-btn.active {
+    background: var(--primary-orange);
+    border-color: var(--primary-orange);
+    color: var(--text-white);
+    box-shadow: 
+        0 6px 20px rgba(255, 94, 54, 0.4),
+        0 0 10px rgba(255, 255, 255, 0.15) inset;
+}
+
+.filter-btn.active .emoji {
+    transform: scale(1.2);
+}
+
+.filter-btn:active {
+    transform: scale(0.94);
+}
 
 /* Sound Toggle Wave Animation */
 .spinning-active {

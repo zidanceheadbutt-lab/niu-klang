@@ -127,12 +127,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryAlcohol = document.getElementById('summaryAlcohol');
     const restartBtn = document.getElementById('restartBtn');
 
+    // Food Category Filter Elements
+    const foodFiltersContainer = document.getElementById('foodFilters');
+    const filterButtons = document.querySelectorAll('#foodFilters .filter-btn');
+
     // ----------------------------------------------------
     // STATE VARIABLES
     // ----------------------------------------------------
     let isMuted = localStorage.getItem('appMuted') === 'true';
     let currentState = 'init_food'; // init_food, spinning_food, done_food, init_drink, spinning_drink, done_drink, init_alcohol, spinning_alcohol, done_all
     let isSpinning = false;
+    let selectedCategory = null; // 'rice', 'noodles', 'soup', 'curry' or null
 
     // Results mapping
     const results = {
@@ -140,6 +145,23 @@ document.addEventListener('DOMContentLoaded', () => {
         drink: null,
         alcohol: null
     };
+
+    // Filter function
+    function getFilteredFoods(category) {
+        if (category === 'rice') {
+            return foodsList.filter(item => item.includes('ข้าว') || item.includes('มันไก่') || item.includes('ขาหมู') || item.includes('โจ๊ก'));
+        }
+        if (category === 'noodles') {
+            return foodsList.filter(item => item.includes('ก๋วยเตี๋ยว') || item.includes('บะหมี่') || item.includes('มาม่า') || item.includes('เส้น') || item.includes('ผัดซีอิ๊ว') || item.includes('ราดหน้า') || item.includes('ผัดไทย') || item.includes('สุกี้'));
+        }
+        if (category === 'soup') {
+            return foodsList.filter(item => item.includes('ต้ม') || item.includes('แกงจืด') || item.includes('จับฉ่าย') || item.includes('เล้ง') || item.includes('เกาเหลา') || item.includes('ซุป'));
+        }
+        if (category === 'curry') {
+            return foodsList.filter(item => (item.includes('แกง') || item.includes('พะแนง') || item.includes('มัสมั่น')) && !item.includes('แกงจืด'));
+        }
+        return foodsList;
+    }
 
     // Update initial speaker icon state
     soundIcon.textContent = isMuted ? '🔇' : '🔊';
@@ -245,6 +267,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isMuted) {
             playBeep();
         }
+    });
+
+    // Filter Buttons Event Listeners
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isSpinning || !currentState.includes('food')) return;
+
+            const category = btn.getAttribute('data-category');
+            
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                selectedCategory = null;
+            } else {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedCategory = category;
+            }
+
+            playBeep();
+        });
     });
 
     // ----------------------------------------------------
@@ -420,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
             playBeep();
             
             // Choose final item in advance
-            const list = getListForState(currentState);
+            const list = selectedCategory ? getFilteredFoods(selectedCategory) : getListForState(currentState);
             const finalItem = list[Math.floor(Math.random() * list.length)];
             results.food = finalItem;
 
@@ -432,6 +475,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentState = 'done_food';
                 subText.textContent = "มื้อนี้กินอันนี้แหละ";
                 statusMessage.textContent = "เลือกเรียบร้อย!";
+                
+                // Hide Category Filter Buttons
+                foodFiltersContainer.classList.add('hidden');
                 
                 // Show Top Status Bar (Food Only)
                 topStatus.innerHTML = `<span>อาหาร:</span> ${results.food}`;
@@ -541,12 +587,16 @@ document.addEventListener('DOMContentLoaded', () => {
         results.food = null;
         results.drink = null;
         results.alcohol = null;
+        selectedCategory = null;
 
         // Reset UI elements
         topStatus.classList.remove('visible');
         topStatus.innerHTML = '';
         
         finalSummaryCard.classList.remove('visible');
+        
+        foodFiltersContainer.classList.remove('hidden');
+        filterButtons.forEach(btn => btn.classList.remove('active'));
         
         emojiDisplay.textContent = "🍽️";
         mainText.textContent = "กินไรดี?";
