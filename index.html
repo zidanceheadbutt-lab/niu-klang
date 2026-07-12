@@ -1,30 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เว็บนิ้วกลาง 🖕</title>
-    <!-- Google Fonts: Outfit -->
+    <title>กินไรดี? - คิดไม่ออก กดเลย</title>
+    <!-- Google Fonts: Outfit for English, Kanit for Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="stars-bg"></div>
-    <div class="glow-orb"></div>
-    
-    <main class="container">
-        <h1 class="title">เว็บนิ้วกลาง</h1>
-        
-        <div class="counter-display" id="counter">0</div>
-        
-        <button class="finger-btn" id="fingerBtn" aria-label="Increment Counter" title="Click me!">
-            <span class="emoji">🖕</span>
+    <div class="glow-bg"></div>
+
+    <!-- Header Control: Speaker Icon -->
+    <header class="app-header">
+        <button class="sound-toggle-btn" id="soundToggle" aria-label="Toggle Sound" title="เปิด/ปิดเสียง">
+            <span class="icon" id="soundIcon">🔊</span>
         </button>
-        
-        <div class="reset-container">
-            <button class="reset-btn" id="resetBtn">Reset</button>
+    </header>
+
+    <main class="app-container">
+        <!-- Top Status Display: History of rolled items -->
+        <div class="top-status-bar" id="topStatus">
+            <!-- Dynamically populated e.g., อาหาร: ข้าวกะเพราหมูกรอบ -->
+        </div>
+
+        <!-- Main Circular Button Section -->
+        <div class="wheel-outer-container">
+            <!-- Spinner Border Trail -->
+            <div class="border-spinner" id="spinner"></div>
+            
+            <button class="wheel-btn" id="actionBtn" aria-label="Randomize" title="คลิกเพื่อสุ่ม">
+                <div class="btn-content">
+                    <span class="emoji-display" id="emojiDisplay">🍽️</span>
+                    <h1 class="main-text" id="mainText">กินไรดี?</h1>
+                    <span class="sub-text" id="subText">กดตรงนี้ เดี๋ยวเลือกให้</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Message below the button -->
+        <div class="status-message-container">
+            <p class="status-message" id="statusMessage">คิดไม่ออก กดเลย</p>
+        </div>
+
+        <!-- Bottom Next Action Button Container -->
+        <div class="next-action-container" id="nextActionContainer">
+            <!-- Dynamically populated next step button -->
+        </div>
+
+        <!-- Final Summary Sheet -->
+        <div class="final-summary-card" id="finalSummaryCard">
+            <h2 class="summary-title">🎉 มื้อนี้ได้ 🎉</h2>
+            <ul class="summary-list">
+                <li id="summaryFood"><span class="emoji">🍽️</span> <span class="val">—</span></li>
+                <li id="summaryDrink"><span class="emoji">🧋</span> <span class="val">—</span></li>
+                <li id="summaryAlcohol"><span class="emoji">🍺</span> <span class="val">—</span></li>
+            </ul>
+            <p class="reset-hint">หากต้องการสุ่มใหม่ กรุณารีเฟรชหน้าเว็บ</p>
         </div>
     </main>
 
